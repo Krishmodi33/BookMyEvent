@@ -1,0 +1,299 @@
+/* General Layout */
+.dashboard-container {
+    margin: 0 auto;
+    max-width: 900px;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Dashboard Header - Row Layout */
+.dashboard-header {
+    padding: 10px 0;
+    margin-bottom: 20px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.institute-profile-pic {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Title Styling */
+.dashboard-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+    flex-grow: 1;
+}
+
+/* Create Event Button */
+.create-event-btn {
+    padding: 6px 12px;
+    font-size: 14px;
+    min-width: 120px;
+    border-radius: 6px;
+    background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+    color: white;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    align-self: flex-end; /* Align button to the right */
+}
+
+.create-event-btn:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+}
+
+/* Stats Section */
+.dashboard-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #fafafa;
+    border-radius: 12px;
+    margin: 20px 0;
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-stats h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Events & Students Boxes */
+.dashboard-events,
+.dashboard-students {
+    border: 1px solid #e0e0e0;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #fff;
+    margin-bottom: 20px;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Event & Student List Items */
+.event-item,
+.student-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.event-item:last-child,
+.student-item:last-child {
+    border-bottom: none;
+}
+
+/* Event Actions Container */
+.event-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+/* Edit Button */
+.edit-event-btn {
+    padding: 5px 10px;
+    font-size: 13px;
+    min-width: 90px;
+    border-radius: 5px;
+    background: linear-gradient(45deg, #d62976, #962fbf);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Chat Button */
+.chat-event-btn {
+    padding: 5px 10px;
+    font-size: 13px;
+    min-width: 90px;
+    border-radius: 5px;
+    background: linear-gradient(45deg, #0095f6, #00d1f7);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.edit-event-btn:hover,
+.chat-event-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.95;
+}
+
+/* Edit Event Modal */
+.edit-event-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    width: 90%;
+    max-width: 500px;
+}
+
+.edit-event-modal h3 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.edit-event-modal input,
+.edit-event-modal select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    color: black;
+}
+
+.edit-event-modal input:focus,
+.edit-event-modal select:focus {
+    outline: none;
+    border-color: #0095f6;
+}
+
+.edit-event-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.edit-event-buttons button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.edit-event-buttons button:first-child {
+    background-color: #0095f6;
+    color: white;
+}
+
+.edit-event-buttons button:last-child {
+    background-color: #ddd;
+    color: #333;
+}
+
+.edit-event-buttons button:hover {
+    opacity: 0.9;
+}
+
+/* Student Item */
+.student-item {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.student-item p {
+    margin: 5px 0;
+    color: #333;
+}
+
+.student-item strong {
+    color: #666;
+    margin-right: 5px;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.edit-modal {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 400px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.edit-modal h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Input Fields */
+.input-field {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* Modal Buttons */
+.modal-btn {
+    min-width: 90px;
+    padding: 8px 14px;
+    font-size: 14px;
+    border-radius: 6px;
+    background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.modal-btn:hover {
+    opacity: 0.9;
+    transform: scale(1.03);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .create-event-btn {
+        width: 100%;
+    }
+}

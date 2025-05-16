@@ -1,0 +1,180 @@
+/* === Modal Overlay === */
+.calendar-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* Dark overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* === Modal Container === */
+.calendar-modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 90%;
+  max-width: 800px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+  max-height: 90vh;
+  position: relative;
+}
+
+/* === Modal Header === */
+.calendar-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: 10px 0;
+}
+
+.calendar-modal-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: bold;
+  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* === Close Button === */
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1rem;
+  background: none;
+  border: none;
+  color: #d62976;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: 0.3s ease;
+}
+
+.close-button:hover {
+  background-color: rgba(214, 41, 118, 0.2);
+}
+
+/* === Modal Content Layout === */
+.calendar-modal-content {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+/* === Calendar Styling === */
+.calendar-container {
+  flex: 1;
+  min-width: 180px;
+  margin-top: 20px; /* Add this line to shift the calendar down */
+
+}
+
+/* Highlight Event Days */
+.event-day {
+  background: linear-gradient(45deg, #feda75, #fa7e1e);
+  color: white !important;
+  border-radius: 50% !important;
+}
+
+/* Highlight Reminder Days */
+.reminder-day {
+  background: linear-gradient(45deg, #64b5f6, #2196f3) !important;
+  color: white !important;
+  border-radius: 50% !important;
+  position: relative;
+}
+
+.reminder-day::after {
+  content: '⏰';
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  font-size: 10px;
+  background: white;
+  border-radius: 50%;
+  padding: 2px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* === Events List === */
+.events-list {
+  flex: 2;
+  min-width: 350px;
+}
+
+.events-list h3 {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #333;
+}
+
+/* === Event Card Styling === */
+.event-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #d62976;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-details h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #d62976;
+}
+
+.event-details p {
+  margin: 4px 0;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+
+/* === Buttons (Set/Remove Reminder) === */
+.set-reminder-button, 
+.remove-reminder-button {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* Set Reminder - Gradient Button */
+.set-reminder-button {
+  background: linear-gradient(45deg, #fa7e1e, #d62976);
+}
+
+.set-reminder-button:hover {
+  background: linear-gradient(45deg, #d62976, #962fbf);
+}
+
+/* Remove Reminder - Red Button */
+.remove-reminder-button {
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+}
+
+.remove-reminder-button:hover {
+  background: linear-gradient(45deg, #ff4b2b, #d62976);
+}

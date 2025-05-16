@@ -1,0 +1,480 @@
+.fake-razorpay-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.fake-razorpay-modal {
+  width: 450px;
+  max-width: 90%;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  animation: modal-appear 0.3s ease-out;
+}
+
+@keyframes modal-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fake-razorpay-header {
+  background-color: #3395ff;
+  color: white;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #2a7cce;
+}
+
+.fake-razorpay-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.close-button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.fake-razorpay-body {
+  padding: 0;
+}
+
+.payment-details {
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.merchant-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.merchant-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  margin-right: 12px;
+  object-fit: contain;
+  background-color: #f8f8f8;
+  padding: 5px;
+}
+
+.merchant-info h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.merchant-info p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.payment-amount {
+  margin: 0;
+  font-size: 20px;
+  color: #333;
+  font-weight: 600;
+}
+
+.payment-methods {
+  display: flex;
+  border-bottom: 1px solid #eee;
+  background-color: #f8f8f8;
+}
+
+.method-button {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 12px 0;
+  font-size: 14px;
+  cursor: pointer;
+  color: #555;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s;
+}
+
+.method-button.active {
+  color: #3395ff;
+  font-weight: 500;
+}
+
+.method-button.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #3395ff;
+}
+
+.method-icon {
+  font-size: 16px;
+}
+
+.payment-form {
+  padding: 20px;
+}
+
+.card-icons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.card-icon {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: #666;
+  background-color: #f9f9f9;
+}
+
+.card-icon.visa {
+  color: #1a1f71;
+  border-color: #1a1f71;
+}
+
+.card-icon.mastercard {
+  color: #eb001b;
+  border-color: #eb001b;
+}
+
+.card-icon.amex {
+  color: #006fcf;
+  border-color: #006fcf;
+}
+
+.card-icon.rupay {
+  color: #097a49;
+  border-color: #097a49;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+label {
+  font-size: 14px;
+  margin-bottom: 5px;
+  color: #555;
+  font-weight: 500;
+}
+
+input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #3395ff;
+  box-shadow: 0 0 0 2px rgba(51, 149, 255, 0.2);
+}
+
+.card-number-input {
+  letter-spacing: 1px;
+  font-family: monospace;
+}
+
+.pay-button {
+  margin-top: 10px;
+  padding: 14px;
+  background-color: #3395ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.pay-button:hover {
+  background-color: #2180e0;
+}
+
+.pay-button:disabled {
+  background-color: #99c2ff;
+  cursor: not-allowed;
+}
+
+.loading-animation {
+  display: inline-block;
+  position: relative;
+}
+
+.loading-animation::after {
+  content: '...';
+  position: absolute;
+  width: 24px;
+  text-align: left;
+  animation: dots 1.5s infinite;
+}
+
+@keyframes dots {
+  0%, 20% { content: '.'; }
+  40% { content: '..'; }
+  60%, 100% { content: '...'; }
+}
+
+.upi-payment {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.upi-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.qr-code {
+  width: 150px;
+  height: 150px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-image {
+  width: 130px;
+  height: 130px;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #000 0, #000 2px,
+    transparent 2px, transparent 10px
+  ), repeating-linear-gradient(
+    -45deg,
+    #000 0, #000 2px,
+    transparent 2px, transparent 10px
+  );
+  background-position: center;
+  position: relative;
+}
+
+.qr-image::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background-color: white;
+  border-radius: 4px;
+}
+
+.upi-qr p {
+  color: #666;
+  font-size: 14px;
+}
+
+.upi-divider {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.upi-divider::before,
+.upi-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background-color: #ddd;
+}
+
+.upi-divider::before {
+  left: 0;
+}
+
+.upi-divider::after {
+  right: 0;
+}
+
+.upi-form {
+  width: 100%;
+}
+
+.netbanking-payment {
+  padding: 20px;
+}
+
+.bank-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.bank-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  background: none;
+  transition: all 0.2s;
+  gap: 8px;
+}
+
+.bank-option:hover {
+  border-color: #3395ff;
+  background-color: #f0f7ff;
+}
+
+.bank-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.bank-icon.sbi {
+  background-color: #2d67b2;
+  color: white;
+}
+
+.bank-icon.hdfc {
+  background-color: #e42e15;
+  color: white;
+}
+
+.bank-icon.icici {
+  background-color: #f6891f;
+  color: white;
+}
+
+.bank-icon.axis {
+  background-color: #97144d;
+  color: white;
+}
+
+.other-banks {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.bank-select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: white;
+}
+
+.fake-razorpay-footer {
+  background-color: #f8f8f8;
+  padding: 15px 20px;
+  border-top: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.security-badges {
+  display: flex;
+  gap: 15px;
+}
+
+.security-badge {
+  font-size: 12px;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fake-razorpay-footer p {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+} 

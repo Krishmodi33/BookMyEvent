@@ -1,0 +1,424 @@
+/* Modern CSS for Student Profile Form */
+
+/* Variables */
+:root {
+  --primary-color: #0b0846;
+  --primary-hover: #4338ca;
+  --success-color: #10b981;
+  --error-color: #ef4444;
+  --text-color: #1f2937;
+  --text-light: #6b7280;
+  --background-light: #f9fafb;
+  --border-color: #e5e7eb;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --radius: 0.5rem;
+  --transition: all 0.2s ease;
+}
+
+/* Base Styles */
+.fullscreen-container {
+  min-height: 100vh;
+  background-color: var(--background-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.student-profile-form-container {
+  background-color: white;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  width: 100%;
+  max-width: 1000px;
+  overflow: hidden;
+}
+
+/* Header */
+.student-profile-form-header {
+  padding: 2rem;
+  background-color: var(--background-light);
+  color: white;
+  text-align: center;
+}
+
+.student-profile-form-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: rgb(0, 0, 0);
+
+}
+
+.student-profile-form-header p {
+  margin: 0.5rem 0 0;
+  opacity: 0.9;
+  color: rgb(0, 0, 0);
+
+}
+
+/* Form Grid Layout */
+.student-profile-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+@media (min-width: 768px) {
+  .student-profile-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Form Groups */
+.student-profile-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.student-profile-form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.student-profile-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 480px) {
+  .student-profile-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Form Inputs */
+input[type="text"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  color: black;
+  background-color: white;
+  transition: var(--transition);
+}
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  height: auto;
+  min-height: 2.5rem;
+  color: black !important;
+}
+
+select option {
+  color: black !important;
+  background-color: white;
+  font-size: 1rem;
+  padding: 0.5rem;
+}
+
+select option:checked {
+  color: black !important;
+  background-color: #f0f0f0;
+  font-size: 1rem;
+  padding: 0.5rem;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  color: black !important;
+}
+
+/* Ensure the selected value is visible */
+select option[value]:not([value=""]) {
+  color: black !important;
+  font-size: 1rem;
+  padding: 0.5rem;
+}
+
+/* Override any browser default styles */
+select:not([multiple]) option:checked {
+  color: black !important;
+  background-color: #f0f0f0;
+}
+
+select:not([multiple]) option:not(:checked) {
+  color: black !important;
+}
+
+input::placeholder {
+  color: var(--text-light);
+}
+
+/* Checkbox Styles */
+.student-profile-checkbox-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .student-profile-checkbox-group {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.student-profile-checkbox-item {
+  display: flex;
+  align-items: center;
+}
+
+.student-profile-checkbox-item input[type="checkbox"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: 0.25rem;
+  margin-right: 0.75rem;
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.student-profile-checkbox-item input[type="checkbox"]:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.student-profile-checkbox-item input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0.5rem;
+  height: 0.5rem;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='20 6 9 17 4 12'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.student-profile-checkbox-item label {
+  cursor: pointer;
+  font-weight: normal;
+  margin-bottom: 0;
+}
+
+/* Upload Area */
+.student-profile-upload-container {
+  margin-top: 0.5rem;
+}
+
+.student-profile-upload-area {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius);
+  padding: 2rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+.student-profile-upload-area:hover {
+  border-color: var(--primary-color);
+  background-color: rgba(79, 70, 229, 0.03);
+}
+
+.student-profile-upload-icon {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.student-profile-upload-hint {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin-top: 0.5rem;
+}
+
+.student-profile-preview-image {
+  max-width: 100%;
+  max-height: 150px;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+/* Upload Progress */
+.student-profile-upload-progress {
+  width: 100%;
+  height: 0.5rem;
+  background-color: var(--border-color);
+  border-radius: 1rem;
+  margin-top: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.student-profile-progress-bar {
+  height: 100%;
+  background-color: var(--primary-color);
+  border-radius: 1rem;
+  transition: width 0.3s ease;
+}
+
+.student-profile-upload-progress span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  color: white;
+  font-weight: 500;
+}
+
+/* Location Styles */
+.student-profile-location-group {
+  margin-top: 2rem;
+}
+
+.student-profile-location-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.student-profile-location-input label {
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.student-profile-location-btn {
+  background-color: white;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+  width: 100%;
+}
+
+.student-profile-location-btn:hover {
+  background-color: rgba(79, 70, 229, 0.05);
+}
+
+/* Success Message */
+.student-profile-success-message {
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.student-profile-success-icon {
+  width: 4rem;
+  height: 4rem;
+  background-color: var(--success-color);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 1.5rem;
+}
+
+.student-profile-success-message h2 {
+  margin: 0 0 1rem;
+  color: var(--text-color);
+}
+
+.student-profile-success-message p {
+  color: var(--text-light);
+}
+
+/* Form Footer */
+.student-profile-form-footer {
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.student-profile-submit-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+}
+
+.student-profile-submit-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.student-profile-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Loading Spinner */
+.student-profile-loading-spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767px) {
+  .student-profile-form-container {
+    margin: 1rem;
+  }
+  
+  .student-profile-form-grid,
+  .student-profile-form-header,
+  .student-profile-form-footer {
+    padding: 1.5rem;
+  }
+}
