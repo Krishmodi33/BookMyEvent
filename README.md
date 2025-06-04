@@ -6,7 +6,7 @@ BookMyEvent is a comprehensive event booking platform that allows users to brows
 
 - Browse and search for various events
 - Detailed event pages with information
-- Secure payment processing (using fake payment gateway for demo)
+- Secure payment processing (using payment gateway)
 - User authentication and profile management
 - Event recommendations based on user preferences
 - Admin dashboard for event management
@@ -17,7 +17,7 @@ BookMyEvent is a comprehensive event booking platform that allows users to brows
 - Backend: Express.js
 - Database: Firebase Firestore
 - Authentication: Firebase Auth
-- Payment: Fake Razorpay integration (for demonstration)
+- Payment: Razorpay integration (for demonstration)
 - UI: Custom CSS with responsive design
 
 ## Installation and Setup
